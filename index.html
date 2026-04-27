@@ -1,0 +1,3275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PS Submission Checker</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* ============================================ */
+/* CONFIG — Customizable by teacher              */
+/* ============================================ */
+/* 
+    TEACHER EMAIL: r_p_mageswari@moe.edu.sg
+    TEACHER NAME: Ms Mages
+    SCHOOL: Catholic Junior College
+    VERSION: 2.0
+    LAST UPDATED: 20 April 2026
+    
+    To customize, search for "CONFIG" in the JavaScript below
+*/
+
+:root {
+    --bg-primary: #faf7f2;
+    --bg-secondary: #ffffff;
+    --bg-elevated: #f5f0e8;
+    --bg-accent: #ebe4d6;
+    
+    --primary: #1e3a5f;
+    --primary-light: #2e5a8f;
+    --primary-soft: #e3ecf5;
+    --primary-glow: rgba(46, 90, 143, 0.12);
+    
+    --coral: #e76f51;
+    --coral-soft: #fce4dc;
+    --coral-dark: #c45a3f;
+    
+    --teal: #2a9d8f;
+    --teal-soft: #dcf0ed;
+    
+    --text-primary: #1a1d29;
+    --text-secondary: #4a5264;
+    --text-muted: #7d8596;
+    --text-light: #b0b7c5;
+    
+    --success: #2a9d8f;
+    --success-bg: #dcf0ed;
+    --warning: #e9a44c;
+    --warning-bg: #fdf1de;
+    --error: #d64545;
+    --error-bg: #fae1e1;
+    
+    --border: #e8e0d0;
+    --border-strong: #d4c8b2;
+    
+    --serif: 'Fraunces', Georgia, serif;
+    --sans: 'Inter', -apple-system, sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--sans);
+    min-height: 100vh;
+    padding: 24px;
+    line-height: 1.6;
+    font-size: 15px;
+    background-image: 
+        radial-gradient(at 15% 20%, rgba(231, 111, 81, 0.04) 0px, transparent 50%),
+        radial-gradient(at 85% 80%, rgba(46, 90, 143, 0.04) 0px, transparent 50%);
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+/* HEADER */
+.header {
+    background: var(--bg-secondary);
+    border-radius: 20px;
+    padding: 40px 44px;
+    margin-bottom: 28px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.04);
+    border: 1px solid var(--border);
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--teal) 50%, var(--coral) 100%);
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.badge .dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--success);
+    box-shadow: 0 0 6px var(--success);
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.version-pill {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    padding: 5px 10px;
+    background: var(--bg-elevated);
+    border-radius: 6px;
+}
+
+.header h1 {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    letter-spacing: -0.8px;
+    line-height: 1.1;
+}
+
+.header h1 em {
+    font-style: italic;
+    color: var(--coral);
+    font-weight: 400;
+}
+
+.header .subtitle {
+    color: var(--text-secondary);
+    font-size: 16px;
+    max-width: 560px;
+}
+
+/* HOW IT WORKS */
+.how-it-works {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+@media (max-width: 700px) {
+    .how-it-works { grid-template-columns: 1fr; }
+}
+
+.step-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.step-number {
+    width: 36px;
+    height: 36px;
+    background: var(--primary-soft);
+    color: var(--primary);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--serif);
+    font-size: 18px;
+    font-weight: 600;
+    flex-shrink: 0;
+}
+
+.step-text {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+}
+
+.step-text strong {
+    color: var(--text-primary);
+    display: block;
+    margin-bottom: 2px;
+    font-size: 14px;
+}
+
+/* ALERT */
+.alert {
+    background: var(--warning-bg);
+    border: 1px solid #f0d090;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 28px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+}
+
+.alert-icon {
+    font-size: 22px;
+    flex-shrink: 0;
+}
+
+.alert-content strong {
+    display: block;
+    color: var(--text-primary);
+    font-size: 15px;
+    margin-bottom: 4px;
+    font-weight: 600;
+}
+
+.alert-content p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.section-label {
+    display: inline-block;
+    font-family: var(--serif);
+    font-size: 13px;
+    font-style: italic;
+    color: var(--coral);
+    margin-bottom: 14px;
+    letter-spacing: 0.3px;
+}
+
+/* PROGRESS TRACKER */
+.progress-tracker {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 32px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.03);
+}
+
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    padding-bottom: 20px;
+    border-bottom: 1.5px dashed var(--border);
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.progress-header h2 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.draft-selector {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.draft-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-style: italic;
+    font-family: var(--serif);
+}
+
+.draft-select {
+    background: var(--primary-soft);
+    border: 1.5px solid transparent;
+    color: var(--primary);
+    padding: 9px 16px;
+    border-radius: 10px;
+    font-family: var(--sans);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.draft-select:hover {
+    background: white;
+    border-color: var(--primary);
+}
+
+.progress-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.progress-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    background: var(--bg-primary);
+    border-radius: 12px;
+    transition: all 0.2s;
+}
+
+.progress-item.completed {
+    background: var(--success-bg);
+}
+
+.progress-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+}
+
+.status-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 700;
+    flex-shrink: 0;
+    transition: all 0.3s;
+}
+
+.status-circle.done {
+    background: var(--success);
+    color: white;
+    box-shadow: 0 2px 8px rgba(42, 157, 143, 0.3);
+}
+
+.status-circle.pending {
+    background: white;
+    color: var(--text-light);
+    border: 2px dashed var(--border-strong);
+}
+
+.section-name {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.section-status {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.word-badge {
+    font-size: 13px;
+    color: var(--primary);
+    padding: 6px 14px;
+    background: white;
+    border-radius: 20px;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    white-space: nowrap;
+}
+
+/* WORD BUDGET */
+.word-budget {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-top: 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.word-budget::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(231, 111, 81, 0.15) 0%, transparent 70%);
+    border-radius: 50%;
+}
+
+.budget-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+    position: relative;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.budget-label {
+    font-family: var(--serif);
+    font-style: italic;
+    color: rgba(255,255,255,0.85);
+    font-size: 15px;
+}
+
+.budget-status-text {
+    font-size: 13px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.budget-display {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 16px;
+    position: relative;
+    flex-wrap: wrap;
+}
+
+.budget-current {
+    font-family: var(--serif);
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 1;
+    color: white;
+}
+
+.budget-max {
+    font-size: 16px;
+    color: rgba(255,255,255,0.7);
+}
+
+.budget-bar {
+    height: 10px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 5px;
+    overflow: hidden;
+    position: relative;
+}
+
+.budget-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--coral) 0%, #f4a261 100%);
+    border-radius: 5px;
+    box-shadow: 0 0 12px rgba(231, 111, 81, 0.5);
+    transition: width 0.5s ease;
+}
+
+/* FORM CARD */
+.card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 28px;
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.03);
+}
+
+.card h3 {
+    font-family: var(--serif);
+    font-size: 22px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 16px;
+}
+
+.help-text {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+/* RADIO CARDS */
+.radio-group {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 32px;
+}
+
+.radio-option {
+    position: relative;
+}
+
+.radio-option input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.radio-option label {
+    display: block;
+    padding: 20px 16px;
+    background: var(--bg-primary);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    height: 100%;
+}
+
+.radio-option label:hover {
+    border-color: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(30, 58, 95, 0.08);
+}
+
+.radio-option input:checked + label {
+    background: var(--primary-soft);
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+.radio-option label .name {
+    font-weight: 600;
+    font-size: 15px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+    display: block;
+}
+
+.radio-option input:checked + label .name {
+    color: var(--primary);
+}
+
+.radio-option label .count {
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+    font-family: var(--serif);
+    display: block;
+}
+
+.radio-option input:disabled + label {
+    opacity: 0.4;
+    cursor: not-allowed;
+    background: var(--bg-elevated);
+}
+
+.radio-option input:disabled + label:hover {
+    transform: none;
+    box-shadow: none;
+    border-color: var(--border);
+}
+
+/* TEXTAREA */
+textarea {
+    width: 100%;
+    min-height: 220px;
+    background: var(--bg-primary);
+    border: 2px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    font-family: var(--sans);
+    font-size: 15px;
+    color: var(--text-primary);
+    resize: vertical;
+    line-height: 1.7;
+    transition: all 0.2s;
+}
+
+textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 4px var(--primary-glow);
+}
+
+textarea::placeholder {
+    color: var(--text-light);
+}
+
+.textarea-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 14px;
+    font-size: 13px;
+    color: var(--text-muted);
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.textarea-meta .count {
+    font-weight: 600;
+    color: var(--primary);
+    font-family: var(--mono);
+    font-size: 13px;
+}
+
+/* Dropdowns / number inputs for solution declaration */
+.input-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding: 16px 18px;
+    background: var(--bg-primary);
+    border-radius: 12px;
+    flex-wrap: wrap;
+}
+
+.input-row label {
+    font-weight: 500;
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.input-row select {
+    padding: 9px 16px;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    color: var(--text-primary);
+    font-family: var(--sans);
+    cursor: pointer;
+}
+
+.input-row select:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+/* BUTTONS */
+.btn {
+    padding: 16px 32px;
+    border: none;
+    border-radius: 12px;
+    font-family: var(--sans);
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 14px rgba(30, 58, 95, 0.25);
+}
+
+.btn-primary:hover {
+    background: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(30, 58, 95, 0.3);
+}
+
+.btn-primary:disabled {
+    background: var(--text-light);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn-coral {
+    background: var(--coral);
+    color: white;
+    box-shadow: 0 4px 14px rgba(231, 111, 81, 0.25);
+}
+
+.btn-coral:hover {
+    background: var(--coral-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(231, 111, 81, 0.3);
+}
+
+.btn-coral:disabled {
+    background: var(--text-light);
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+    opacity: 0.6;
+}
+
+.btn-outline {
+    background: white;
+    color: var(--primary);
+    border: 2px solid var(--primary);
+}
+
+.btn-outline:hover {
+    background: var(--primary-soft);
+}
+
+.btn-ghost {
+    background: transparent;
+    color: var(--text-secondary);
+    border: 1.5px solid var(--border-strong);
+}
+
+.btn-ghost:hover {
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+}
+
+.btn-full { width: 100%; }
+
+/* RESULTS */
+.results-header {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px 32px;
+    margin-bottom: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(30, 58, 95, 0.03);
+}
+
+.results-header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--success) 0%, var(--primary) 100%);
+}
+
+.status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 22px;
+    background: var(--success-bg);
+    color: var(--success);
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 16px;
+}
+
+.status-pill .circle {
+    width: 8px;
+    height: 8px;
+    background: var(--success);
+    border-radius: 50%;
+    box-shadow: 0 0 6px var(--success);
+}
+
+.status-pill.warning {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.status-pill.warning .circle {
+    background: var(--warning);
+    box-shadow: 0 0 6px var(--warning);
+}
+
+.results-title {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    letter-spacing: -0.3px;
+}
+
+.results-subtitle {
+    color: var(--text-muted);
+    font-size: 15px;
+    font-style: italic;
+    font-family: var(--serif);
+}
+
+.result-card {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 26px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 3px rgba(30, 58, 95, 0.03);
+    position: relative;
+    overflow: hidden;
+}
+
+.result-card::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+}
+
+.result-card.success::before { background: var(--success); }
+.result-card.warning::before { background: var(--warning); }
+.result-card.error::before { background: var(--error); }
+.result-card.info::before { background: var(--primary); }
+
+.result-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.result-card h3 {
+    font-family: var(--serif);
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.result-pill {
+    padding: 5px 14px;
+    border-radius: 16px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.result-pill.success {
+    background: var(--success-bg);
+    color: var(--success);
+}
+
+.result-pill.warning {
+    background: var(--warning-bg);
+    color: var(--warning);
+}
+
+.result-pill.error {
+    background: var(--error-bg);
+    color: var(--error);
+}
+
+.result-pill.info {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.result-card .big-number {
+    font-family: var(--serif);
+    font-size: 42px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+    line-height: 1;
+}
+
+.result-card .big-number .unit {
+    font-size: 16px;
+    color: var(--text-muted);
+    font-weight: 400;
+    font-style: italic;
+    margin-left: 8px;
+}
+
+.result-card p {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin: 8px 0;
+}
+
+.result-card p strong {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.result-card ul {
+    margin-top: 12px;
+    padding-left: 0;
+    list-style: none;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.result-card ul li {
+    margin: 8px 0;
+    padding: 10px 14px;
+    background: var(--bg-primary);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.citation-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--primary-soft);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--primary);
+    margin: 4px;
+    font-weight: 500;
+}
+
+.citation-chip::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    background: var(--primary);
+    border-radius: 50%;
+}
+
+.checklist {
+    list-style: none;
+    margin-top: 10px;
+}
+
+.checklist li {
+    padding: 6px 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    background: transparent !important;
+}
+
+.checklist li.yes { color: var(--success); }
+.checklist li.no { color: var(--text-muted); }
+
+/* EMAIL SECTION */
+.email-section {
+    background: linear-gradient(135deg, var(--coral-soft) 0%, #fdf1de 100%);
+    border: 1px solid #f0d0c0;
+    border-radius: 20px;
+    padding: 36px;
+    margin-bottom: 28px;
+    text-align: center;
+}
+
+.email-section h3 {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.email-section p {
+    color: var(--text-secondary);
+    margin-bottom: 24px;
+    font-size: 14px;
+}
+
+.email-form {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    margin: 20px 0;
+    text-align: left;
+}
+
+.email-form label {
+    display: block;
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 6px;
+    font-weight: 500;
+}
+
+.email-form input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    margin-bottom: 14px;
+    font-family: var(--sans);
+}
+
+.email-form input:focus {
+    outline: none;
+    border-color: var(--primary);
+}
+
+.member-row {
+    display: flex;
+    gap: 10px;
+}
+
+.member-row input {
+    flex: 1;
+}
+
+.member-row .remove-btn {
+    padding: 0 14px;
+    background: var(--bg-elevated);
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 14px;
+}
+
+.member-row .remove-btn:hover {
+    background: var(--error-bg);
+    color: var(--error);
+}
+
+.add-member-btn {
+    background: transparent;
+    border: 1.5px dashed var(--border-strong);
+    color: var(--text-secondary);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 13px;
+    cursor: pointer;
+    width: 100%;
+    margin-bottom: 14px;
+}
+
+.add-member-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+/* FOOTER */
+.footer {
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1.5px dashed var(--border);
+    text-align: center;
+}
+
+.footer-dept {
+    font-family: var(--serif);
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.footer-school {
+    font-family: var(--serif);
+    color: var(--text-primary);
+    font-weight: 700;
+    font-size: 18px;
+    margin-bottom: 16px;
+}
+
+.footer-version {
+    display: inline-block;
+    padding: 6px 14px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+    font-family: var(--mono);
+}
+
+.footer-actions {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* MODAL */
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(30, 39, 61, 0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+}
+
+.modal-overlay.show { display: flex; }
+
+.modal {
+    background: var(--bg-secondary);
+    border-radius: 20px;
+    padding: 36px;
+    max-width: 560px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 60px rgba(30, 39, 61, 0.3);
+}
+
+.modal h2 {
+    font-family: var(--serif);
+    font-size: 26px;
+    font-weight: 500;
+    margin-bottom: 14px;
+    color: var(--text-primary);
+}
+
+.modal h2 em {
+    font-style: italic;
+    color: var(--coral);
+}
+
+.modal p {
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+.modal ul {
+    margin: 14px 0 20px 0;
+    padding-left: 20px;
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.modal ul li {
+    margin-bottom: 8px;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 24px;
+    justify-content: flex-end;
+}
+
+.inline-alert {
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin: 14px 0;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.inline-alert.info {
+    background: var(--primary-soft);
+    color: var(--primary);
+}
+
+.inline-alert.warning {
+    background: var(--warning-bg);
+    color: var(--coral-dark);
+}
+
+.hidden { display: none !important; }
+
+@media (max-width: 700px) {
+    body { padding: 12px; }
+    .header { padding: 28px 24px; }
+    .header h1 { font-size: 32px; }
+    .card { padding: 24px; }
+    .progress-tracker { padding: 24px; }
+    .modal { padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- WELCOME MODAL -->
+<div class="modal-overlay" id="welcomeModal">
+    <div class="modal">
+        <h2>Welcome to the PS Submission <em>Checker</em></h2>
+        <p>This tool helps your group check that each part of your Project Summary draft is complete before you submit it through Google Drive.</p>
+        <p style="font-weight: 600; color: var(--text-primary); margin-top: 16px;">How it works:</p>
+        <ul>
+            <li>Choose which draft you're working on (you can switch later)</li>
+            <li>Check each section one at a time by pasting your writing</li>
+            <li>Review what's present and what's missing in your draft</li>
+            <li>When all required sections are checked, email a summary to your PW tutor</li>
+        </ul>
+        <div class="inline-alert info">
+            <span style="font-size:18px;">💡</span>
+            <span>Your actual PS document is still submitted via Google Drive — this tool sends your PW tutor a summary only.</span>
+        </div>
+        <div class="modal-actions">
+            <button class="btn btn-primary" onclick="closeWelcomeModal()">Got it, let's start</button>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    
+    <!-- HEADER -->
+    <div class="header">
+        <div class="header-top">
+            <div class="badge">
+                <span class="dot"></span>
+                <span id="headerDraftBadge">Project Work · Draft 1</span>
+            </div>
+            <div class="version-pill">v2.0</div>
+        </div>
+        <h1>PS Submission <em>Checker</em></h1>
+        <p class="subtitle">A friendly companion to help you check that your Project Summary draft is complete — one section at a time.</p>
+    </div>
+    
+    <!-- HOW IT WORKS -->
+    <div class="how-it-works">
+        <div class="step-card">
+            <div class="step-number">1</div>
+            <div class="step-text">
+                <strong>Choose a section</strong>
+                Pick which part to check
+            </div>
+        </div>
+        <div class="step-card">
+            <div class="step-number">2</div>
+            <div class="step-text">
+                <strong>Paste your writing</strong>
+                Copy from Google Doc
+            </div>
+        </div>
+        <div class="step-card">
+            <div class="step-number">3</div>
+            <div class="step-text">
+                <strong>Review feedback</strong>
+                Improve and re-check
+            </div>
+        </div>
+    </div>
+    
+    <!-- PRIVACY ALERT -->
+    <div class="alert">
+        <div class="alert-icon">☕</div>
+        <div class="alert-content">
+            <strong>Using a shared computer?</strong>
+            <p>Your progress is saved on this device. Remember to clear your data at the bottom of this page when you're finished.</p>
+        </div>
+    </div>
+    
+    <!-- PROGRESS TRACKER -->
+    <div class="progress-tracker">
+        <div class="progress-header">
+            <h2>Your Progress</h2>
+            <div class="draft-selector">
+                <span class="draft-label">Working on:</span>
+                <select class="draft-select" id="draftSelect" onchange="handleDraftChange()">
+                    <option value="1">Draft 1 — Sections 1–4a</option>
+                    <option value="2">Draft 2 — + Section 4b (optional)</option>
+                    <option value="3">Draft 3 Complete — + Annexes</option>
+                    <option value="custom">Draft 4 or later...</option>
+                </select>
+            </div>
+        </div>
+        
+        <div id="customDraftInput" class="input-row hidden">
+            <label>Enter your draft number:</label>
+            <input type="number" id="customDraftNumber" min="4" max="20" value="4" style="padding: 9px 14px; border: 1.5px solid var(--border); border-radius: 8px; font-size: 14px; width: 100px;">
+        </div>
+        
+        <div class="progress-grid" id="progressGrid">
+            <!-- Populated by JS -->
+        </div>
+        
+        <!-- WORD BUDGET -->
+        <div class="word-budget">
+            <div class="budget-top">
+                <span class="budget-label">Total words so far</span>
+                <span class="budget-status-text" id="budgetStatusText">Getting started</span>
+            </div>
+            <div class="budget-display">
+                <span class="budget-current" id="budgetCurrent">0</span>
+                <span class="budget-max">of 1,320 maximum · target 1,200–1,320</span>
+            </div>
+            <div class="budget-bar">
+                <div class="budget-fill" id="budgetFill" style="width: 0%"></div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- FORM CARD -->
+    <div class="card">
+        <span class="section-label">Step 1 of 3</span>
+        <h3>Which section would you like to check?</h3>
+        
+        <div class="radio-group" id="sectionRadios">
+            <!-- Populated by JS -->
+        </div>
+        
+        <div id="primaryResearchAnswer" class="hidden">
+            <span class="section-label">Before you paste</span>
+            <h3>Did your group use primary research (surveys, interviews)?</h3>
+            <div class="radio-group" style="margin-bottom: 24px;">
+                <div class="radio-option">
+                    <input type="radio" id="pr_yes" name="primary_research" value="yes">
+                    <label for="pr_yes">
+                        <span class="name">Yes</span>
+                        <span class="count">we did our own research</span>
+                    </label>
+                </div>
+                <div class="radio-option">
+                    <input type="radio" id="pr_no" name="primary_research" value="no">
+                    <label for="pr_no">
+                        <span class="name">No</span>
+                        <span class="count">only used secondary sources</span>
+                    </label>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Section 4b solution declaration -->
+        <div id="solutionDeclaration" class="hidden">
+            <div class="input-row">
+                <label>How many solutions does your group present?</label>
+                <select id="numSolutions">
+                    <option value="1">1 solution (detailed)</option>
+                    <option value="2">2 solutions (interconnected)</option>
+                    <option value="3">3 solutions (interconnected)</option>
+                </select>
+            </div>
+        </div>
+        
+        <span class="section-label">Step 2 of 3</span>
+        <h3 id="pasteHeading">Paste your writing below</h3>
+        <p class="help-text" id="pasteHelpText">Copy from your Google Doc and paste here. Images will be removed automatically — that's okay, they're still safe in your original document.</p>
+        
+        <textarea id="userText" placeholder="Paste your section content here..." oninput="updateLiveWordCount()"></textarea>
+        <div class="textarea-meta">
+            <span class="count" id="liveWordCount">0 words · 0 characters</span>
+            <span>Citations, references, and captions excluded</span>
+        </div>
+    </div>
+    
+    <!-- CHECK BUTTON -->
+    <button class="btn btn-primary btn-full" style="margin-bottom: 32px;" onclick="checkSection()">
+        Check This Section →
+    </button>
+    
+    <!-- RESULTS AREA -->
+    <div id="resultsArea"></div>
+    
+    <!-- EMAIL SECTION -->
+    <div class="email-section hidden" id="emailSection">
+        <h3>Ready to submit your draft?</h3>
+        <p>All required sections for this draft have been checked. Send your PW tutor a summary of your group's checks.</p>
+        
+        <div class="email-form">
+            <label for="className">Class</label>
+            <input type="text" id="className" placeholder="e.g. 25A01">
+            
+            <label for="groupNumber">Group Number</label>
+            <input type="text" id="groupNumber" placeholder="e.g. Group 5">
+            
+            <label>Group Members</label>
+            <div id="membersContainer">
+                <div class="member-row">
+                    <input type="text" placeholder="Member 1 full name" class="member-input">
+                    <button class="remove-btn" onclick="removeMember(this)">×</button>
+                </div>
+            </div>
+            <button class="add-member-btn" onclick="addMember()">+ Add another member</button>
+        </div>
+        
+        <button class="btn btn-coral btn-full" onclick="sendEmail()">
+            📧 Email Summary to PW tutor
+        </button>
+        <p style="margin-top: 14px; font-size: 13px; color: var(--text-muted);">Remember to also submit your actual PS document through Google Drive.</p>
+    </div>
+    
+    <!-- FOOTER -->
+    <div class="footer">
+        <div class="footer-dept">Project Work Department</div>
+        <div class="footer-school">Catholic Junior College</div>
+        <div class="footer-version">PS Submission Checker · v2.0 · April 2026</div>
+        <div class="footer-actions">
+            <button class="btn btn-outline" onclick="showWelcomeModal()">Show instructions again</button>
+            <button class="btn btn-ghost" onclick="clearAllData()">Clear all my data</button>
+        </div>
+    </div>
+    
+</div>
+
+<script>
+/* ============================================
+   CONFIG — Teacher customizable
+   ============================================ */
+const CONFIG = {
+    teacherEmail: "writehere@moe.edu.sg",
+    teacherName: "PW tutor",
+    teacherSalutation: "Dear Supervising Tutor",
+    schoolName: "Catholic Junior College",
+    version: "2.0",
+    lastUpdated: "20 April 2026"
+};
+
+/* ============================================
+   SECTION DEFINITIONS
+   ============================================ */
+const SECTIONS = {
+    problem: { name: "Problem Identification", target: 150, min: 130, max: 170, type: "analysis" },
+    aim: { name: "Project Aim", target: 20, min: 10, max: 30, type: "aim" },
+    target: { name: "Target Group & Rationale", target: 150, min: 130, max: 170, type: "analysis" },
+    causes_measures: { name: "Causes & Current Measures", target: 250, min: 200, max: 300, type: "analysis" },
+    solutions: { name: "Solutions & Evaluation", target: 750, min: 700, max: 800, type: "solutions" },
+    bibliography: { name: "Bibliography", target: null, type: "bibliography" },
+    annexes: { name: "Annexes", target: null, type: "annexes" }
+};
+
+/* Draft configurations — which sections apply to each draft 
+   Draft 1: Sections 1-4a + Bibliography
+   Draft 2: Sections 1-4a + optional 4b + Bibliography
+   Draft 3: Full PS + Bibliography + Annexes
+   Draft 4+: Same as Draft 3 */
+const DRAFT_CONFIGS = {
+    "1": ["problem", "aim", "target", "causes_measures", "bibliography"],
+    "2": ["problem", "aim", "target", "causes_measures", "solutions", "bibliography"],
+    "3": ["problem", "aim", "target", "causes_measures", "solutions", "bibliography", "annexes"],
+    "custom": ["problem", "aim", "target", "causes_measures", "solutions", "bibliography", "annexes"]
+};
+
+/* Which sections are required vs optional per draft */
+const OPTIONAL_SECTIONS_BY_DRAFT = {
+    "2": ["solutions"] // In Draft 2, solutions is optional (students may or may not have started 4b)
+};
+
+/* Analysis keywords — 48 across 7 categories */
+const KEYWORDS = {
+    analysis: ["indicates", "suggests", "demonstrates", "reveals", "shows that", "implies", "illustrates"],
+    causation: ["due to", "because of", "as a result", "leads to", "caused by", "resulting in", "stems from"],
+    scale: ["significant", "majority", "widespread", "prevalent", "substantial", "widespread", "extensive"],
+    evaluation: ["essential", "critical", "urgent", "important", "crucial", "must", "should"],
+    comparison: ["compared to", "unlike", "whereas", "however", "in contrast", "while", "similarly"],
+    temporal: ["short-term", "long-term", "immediate", "over time", "eventually", "persist", "ongoing"],
+    implications: ["consequently", "therefore", "thus", "hence", "as such", "this means", "suggests that"]
+};
+
+/* Inventive Thinking keywords */
+const IT_KEYWORDS = ["customised", "customized", "tailored", "adapted", "designed for", "specifically", "innovative", "novel", "unique approach"];
+
+/* Primary research phrases */
+const PRIMARY_RESEARCH_PHRASES = ["our survey", "we conducted", "our research", "our interviews", "respondents", "we surveyed", "our focus group", "our questionnaire"];
+
+/* Limitation markers */
+const LIMITATION_MARKERS = ["limitation", "however", "despite", "drawback", "concern", "challenge", "may not", "shortcoming"];
+
+/* Counter-solution markers */
+const COUNTER_MARKERS = ["to address", "to overcome", "we can", "there could be", "mitigated by", "to mitigate", "could be resolved"];
+
+/* Feature detection patterns */
+const FEATURE_HEADINGS = /(?:function|feature|booth|component|element|module|part)\s*\d+/gi;
+const FEATURE_SIGNALS = /\b(?:first,|second,|third,|next,|another feature|additionally,|furthermore,|moreover,)/gi;
+
+/* ============================================
+   STATE MANAGEMENT
+   ============================================ */
+let state = {
+    currentDraft: "1",
+    customDraftNum: 4,
+    checks: {}, // { sectionKey: { wordCount, status, timestamp, checkNumber, ... } }
+    history: {}, // { sectionKey: [ { date, status, wordCount } ] }
+    welcomeShown: false
+};
+
+function saveState() {
+    try {
+        localStorage.setItem('psCheckerState', JSON.stringify(state));
+    } catch (e) {
+        console.warn("Could not save state:", e);
+    }
+}
+
+function loadState() {
+    try {
+        const saved = localStorage.getItem('psCheckerState');
+        if (saved) {
+            state = { ...state, ...JSON.parse(saved) };
+        }
+    } catch (e) {
+        console.warn("Could not load state:", e);
+    }
+}
+
+/* ============================================
+   INITIALIZATION
+   ============================================ */
+document.addEventListener('DOMContentLoaded', function() {
+    loadState();
+    
+    if (!state.welcomeShown) {
+        document.getElementById('welcomeModal').classList.add('show');
+    }
+    
+    document.getElementById('draftSelect').value = state.currentDraft;
+    document.getElementById('customDraftNumber').value = state.customDraftNum;
+    
+    if (state.currentDraft === 'custom') {
+        document.getElementById('customDraftInput').classList.remove('hidden');
+    }
+    
+    renderSectionRadios();
+    renderProgressTracker();
+    updateWordBudget();
+    updateHeaderBadge();
+    updateSectionSpecificUI();
+});
+
+function closeWelcomeModal() {
+    document.getElementById('welcomeModal').classList.remove('show');
+    state.welcomeShown = true;
+    saveState();
+}
+
+function showWelcomeModal() {
+    document.getElementById('welcomeModal').classList.add('show');
+}
+
+/* ============================================
+   DRAFT HANDLING
+   ============================================ */
+function handleDraftChange() {
+    const newDraft = document.getElementById('draftSelect').value;
+    state.currentDraft = newDraft;
+    
+    if (newDraft === 'custom') {
+        document.getElementById('customDraftInput').classList.remove('hidden');
+    } else {
+        document.getElementById('customDraftInput').classList.add('hidden');
+    }
+    
+    saveState();
+    renderSectionRadios();
+    renderProgressTracker();
+    updateHeaderBadge();
+    checkEmailButtonVisibility();
+}
+
+function getDraftLabel() {
+    switch(state.currentDraft) {
+        case "1": return "Draft 1";
+        case "2": return "Draft 2";
+        case "3": return "Draft 3";
+        case "custom": return `Draft ${state.customDraftNum || 4}`;
+        default: return "Draft";
+    }
+}
+
+function updateHeaderBadge() {
+    document.getElementById('headerDraftBadge').textContent = `Project Work · ${getDraftLabel()}`;
+}
+
+function getActiveSections() {
+    return DRAFT_CONFIGS[state.currentDraft] || DRAFT_CONFIGS["1"];
+}
+
+/* ============================================
+   RENDER SECTION RADIOS
+   ============================================ */
+function renderSectionRadios() {
+    const container = document.getElementById('sectionRadios');
+    const active = getActiveSections();
+    
+    const radioInfo = {
+        problem: { name: "Problem", count: "~150 words" },
+        aim: { name: "Aim", count: "~20 words" },
+        target: { name: "Target Group", count: "~150 words" },
+        causes_measures: { name: "Causes & Measures", count: "200–300 words" },
+        solutions: { name: "Solutions", count: "700–800 words" },
+        bibliography: { name: "Bibliography", count: "8–10+ sources" },
+        annexes: { name: "Annexes", count: "if applicable" }
+    };
+    
+    let html = '';
+    active.forEach(key => {
+        const info = radioInfo[key];
+        const checkedClass = state.checks[key] ? 'completed' : '';
+        html += `
+            <div class="radio-option">
+                <input type="radio" id="sec_${key}" name="section" value="${key}" onchange="onSectionChange()">
+                <label for="sec_${key}">
+                    <span class="name">${info.name}</span>
+                    <span class="count">${info.count}</span>
+                </label>
+            </div>
+        `;
+    });
+    
+    container.innerHTML = html;
+}
+
+function onSectionChange() {
+    document.getElementById('userText').value = '';
+    updateLiveWordCount();
+    updateSectionSpecificUI();
+}
+
+function getSelectedSection() {
+    const radios = document.querySelectorAll('input[name="section"]');
+    for (let r of radios) {
+        if (r.checked) return r.value;
+    }
+    return null;
+}
+
+function updateSectionSpecificUI() {
+    const section = getSelectedSection();
+    const prDiv = document.getElementById('primaryResearchAnswer');
+    const solDiv = document.getElementById('solutionDeclaration');
+    
+    prDiv.classList.add('hidden');
+    solDiv.classList.add('hidden');
+    
+    if (section === 'annexes') {
+        prDiv.classList.remove('hidden');
+    }
+    if (section === 'solutions') {
+        solDiv.classList.remove('hidden');
+    }
+    
+    // Update paste heading/help based on section
+    const pasteHeading = document.getElementById('pasteHeading');
+    const pasteHelp = document.getElementById('pasteHelpText');
+    
+    if (section === 'bibliography') {
+        pasteHeading.textContent = 'Paste your bibliography below';
+        pasteHelp.textContent = 'Paste all your APA 7th edition references. The tool will count entries and check for formatting patterns.';
+    } else if (section === 'annexes') {
+        pasteHeading.textContent = 'List your annex titles and references';
+        pasteHelp.textContent = 'Paste a list of your annex titles (e.g. "Annex A: Survey Results"). The tool will cross-check these with references in your main text.';
+    } else {
+        pasteHeading.textContent = 'Paste your writing below';
+        pasteHelp.textContent = 'Copy from your Google Doc and paste here. Images will be removed automatically — that\'s okay, they\'re still safe in your original document.';
+    }
+}
+
+/* ============================================
+   LIVE WORD COUNT
+   ============================================ */
+function updateLiveWordCount() {
+    const text = document.getElementById('userText').value;
+    const cleaned = cleanTextForCounting(text);
+    const words = cleaned.trim() ? cleaned.trim().split(/\s+/).length : 0;
+    const chars = text.length;
+    document.getElementById('liveWordCount').textContent = `${words} words · ${chars} characters`;
+}
+
+/* ============================================
+   WORD COUNTING LOGIC
+   (excludes citations, figure refs, captions)
+   ============================================ */
+function cleanTextForCounting(text) {
+    let cleaned = text;
+    
+    // Remove lines that are figure captions (start with "Figure X:")
+    cleaned = cleaned.split('\n').filter(line => {
+        return !/^\s*figure\s+\d+\s*:/i.test(line.trim());
+    }).join('\n');
+    
+    // Remove parenthetical citations: (Author, Year), (Author et al., Year)
+    cleaned = cleaned.replace(/\([A-Za-z][A-Za-z\s\.,&]+,?\s*\d{4}[a-z]?(?:,\s*[^)]*)?\)/g, '');
+    
+    // Remove compound figure/table/annex refs: (Annex A, Figure 9), (Annex A, question 3), (Figure 2, Annex B)
+    cleaned = cleaned.replace(/\((?:figure|table|annex)\s+[A-Z0-9]+\s*,\s*(?:figure|table|annex|question|item|q|no\.?|number|p\.?|pg\.?|page|pp\.?)\s*[A-Z0-9]+\)/gi, '');
+    
+    // Remove simple (Figure X), (Table X), (Annex X)
+    cleaned = cleaned.replace(/\((?:figure|table|annex)\s+[A-Z0-9]+\)/gi, '');
+    
+    return cleaned;
+}
+
+function countWords(text) {
+    const cleaned = cleanTextForCounting(text);
+    if (!cleaned.trim()) return 0;
+    return cleaned.trim().split(/\s+/).length;
+}
+
+/* ============================================
+   CITATION DETECTION
+   ============================================ */
+function detectCitations(text) {
+    const correctPattern = /\(([A-Za-z][A-Za-z\s\.,&]+),\s*(\d{4}[a-z]?)(?:,\s*[^)]*)?\)/g;
+    const matches = [];
+    let m;
+    while ((m = correctPattern.exec(text)) !== null) {
+        matches.push(m[0]);
+    }
+    return matches;
+}
+
+function detectIncorrectCitations(text) {
+    const issues = [];
+    
+    // (Author Year) — missing comma
+    const missingComma = /\(([A-Z][a-z]+(?:\s+(?:et\s+al\.?|and\s+[A-Z][a-z]+))?)\s+(\d{4})\)/g;
+    let m;
+    while ((m = missingComma.exec(text)) !== null) {
+        issues.push({ text: m[0], issue: "missing comma between author and year" });
+    }
+    
+    // (Year) alone — missing author/organisation
+    const yearOnly = /\((\d{4})\)/g;
+    while ((m = yearOnly.exec(text)) !== null) {
+        issues.push({ text: m[0], issue: "year given without author or organisation name" });
+    }
+    
+    return issues;
+}
+
+function detectInappropriateParens(text) {
+    // Parens that contain explanatory text (not citations, not figure/annex refs)
+    const all = /\(([^)]+)\)/g;
+    const issues = [];
+    let m;
+    while ((m = all.exec(text)) !== null) {
+        const content = m[1].trim();
+        // Skip if it's a proper citation
+        if (/^[A-Za-z][A-Za-z\s\.,&]+,\s*\d{4}/.test(content)) continue;
+        // Skip if it's a simple figure/table/annex reference
+        if (/^(figure|table|annex)\s+[A-Z0-9]+$/i.test(content)) continue;
+        // Skip compound figure/annex references like (Annex A, Figure 9), (Annex A, question 3), (Figure 2, Annex B)
+        if (/^(figure|table|annex)\s+[A-Z0-9]+\s*,\s*(figure|table|annex|question|item|q|no\.?|number)\s*[A-Z0-9]+$/i.test(content)) continue;
+        // Also allow "Annex A, p. 3" style page-refs within annex/figure references
+        if (/^(figure|table|annex)\s+[A-Z0-9]+\s*,\s*(p\.?|pg\.?|page|pp\.?)\s*\d+/i.test(content)) continue;
+        // Skip very short (likely abbreviations)
+        if (content.length < 15) continue;
+        // Skip if it's a year-only (already flagged separately)
+        if (/^\d{4}$/.test(content)) continue;
+        
+        issues.push(m[0]);
+    }
+    return issues;
+}
+
+/* ============================================
+   KEYWORD DETECTION
+   ============================================ */
+function detectKeywords(text) {
+    const lower = text.toLowerCase();
+    const found = {};
+    let total = 0;
+    
+    Object.entries(KEYWORDS).forEach(([category, words]) => {
+        words.forEach(word => {
+            const regex = new RegExp('\\b' + word.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&') + '\\b', 'gi');
+            const matches = lower.match(regex);
+            if (matches) {
+                if (!found[category]) found[category] = [];
+                found[category].push({ word, count: matches.length });
+                total += matches.length;
+            }
+        });
+    });
+    
+    return { found, total };
+}
+
+function detectITKeywords(text) {
+    const lower = text.toLowerCase();
+    const found = [];
+    IT_KEYWORDS.forEach(kw => {
+        if (lower.includes(kw.toLowerCase())) found.push(kw);
+    });
+    return found;
+}
+
+function detectPrimaryResearch(text) {
+    const lower = text.toLowerCase();
+    const found = [];
+    PRIMARY_RESEARCH_PHRASES.forEach(phrase => {
+        if (lower.includes(phrase.toLowerCase())) found.push(phrase);
+    });
+    return found;
+}
+
+/* ============================================
+   FIGURE DETECTION
+   ============================================ */
+function detectFigures(text) {
+    const captions = [];
+    const captionRegex = /^\s*figure\s+(\d+)\s*:\s*(.+)$/gim;
+    let m;
+    while ((m = captionRegex.exec(text)) !== null) {
+        captions.push({ number: m[1], caption: m[2].trim() });
+    }
+    
+    const mentionsMap = {};
+    const mentionRegex = /\bfigure\s+(\d+)\b/gi;
+    while ((m = mentionRegex.exec(text)) !== null) {
+        const num = m[1];
+        if (!mentionsMap[num]) mentionsMap[num] = 0;
+        mentionsMap[num]++;
+    }
+    
+    // Subtract 1 mention for each caption (the caption itself)
+    captions.forEach(c => {
+        if (mentionsMap[c.number]) {
+            mentionsMap[c.number] = Math.max(0, mentionsMap[c.number] - 1);
+        }
+    });
+    
+    return { captions, mentions: mentionsMap };
+}
+
+function detectTableReferences(text) {
+    return /\btable\s+\d+/gi.test(text);
+}
+
+function detectAnnexReferences(text) {
+    const matches = text.match(/\bannex\s+[A-Z0-9]+/gi);
+    return matches || [];
+}
+
+function detectFormattingMarkers(text) {
+    const issues = [];
+    if (/\*\*[^*]+\*\*/.test(text)) issues.push("**bold**");
+    if (/(?<!\*)\*[^*]+\*(?!\*)/.test(text)) issues.push("*italic*");
+    if (/^[\s]*[•\-\*]\s/m.test(text)) issues.push("bullet points");
+    return issues;
+}
+
+/* ============================================
+   FEATURE / LIMITATION DETECTION
+   ============================================ */
+function detectFeatures(text) {
+    const headingMatches = text.match(FEATURE_HEADINGS) || [];
+    const signalMatches = text.match(FEATURE_SIGNALS) || [];
+    const numberedList = text.match(/^\s*\d+[\.\)]\s/gm) || [];
+    return {
+        headings: headingMatches,
+        signals: signalMatches,
+        numbered: numberedList,
+        total: Math.max(headingMatches.length, signalMatches.length + numberedList.length)
+    };
+}
+
+function detectLimitations(text) {
+    const lower = text.toLowerCase();
+    let count = 0;
+    LIMITATION_MARKERS.forEach(m => {
+        const regex = new RegExp('\\b' + m + '\\b', 'gi');
+        const matches = lower.match(regex);
+        if (matches) count += matches.length;
+    });
+    return count;
+}
+
+function detectCounterSolutions(text) {
+    const lower = text.toLowerCase();
+    let count = 0;
+    COUNTER_MARKERS.forEach(m => {
+        if (lower.includes(m)) count++;
+    });
+    return count;
+}
+
+/* ============================================
+   EXCERPT HELPER
+   Finds the sentence containing a flagged phrase
+   and returns a trimmed, displayable snippet.
+   ============================================ */
+function getExcerpt(text, phrase, maxLen = 120) {
+    const lowerText = text.toLowerCase();
+    const lowerPhrase = phrase.toLowerCase();
+    const idx = lowerText.indexOf(lowerPhrase);
+    if (idx === -1) return null;
+
+    // Walk back to start of sentence
+    let start = idx;
+    while (start > 0 && !/[.!?\n]/.test(text[start - 1])) start--;
+    // Walk forward to end of sentence
+    let end = idx + phrase.length;
+    while (end < text.length && !/[.!?\n]/.test(text[end])) end++;
+
+    let excerpt = text.slice(start, end).trim();
+
+    // If still too long, take a window around the phrase
+    if (excerpt.length > maxLen) {
+        const phraseStart = excerpt.toLowerCase().indexOf(lowerPhrase);
+        const halfWindow = Math.floor((maxLen - phrase.length) / 2);
+        const s = Math.max(0, phraseStart - halfWindow);
+        const e = Math.min(excerpt.length, phraseStart + phrase.length + halfWindow);
+        excerpt = (s > 0 ? '…' : '') + excerpt.slice(s, e).trim() + (e < excerpt.length ? '…' : '');
+    }
+
+    return excerpt;
+}
+
+/* Highlight a phrase within an excerpt string (returns HTML) */
+function highlightInExcerpt(excerpt, phrase) {
+    if (!excerpt) return '';
+    const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return escapeHtml(excerpt).replace(
+        new RegExp(escapeHtml(phrase), 'gi'),
+        `<mark style="background:var(--warning-bg);color:var(--text-primary);border-radius:3px;padding:0 2px;">$&</mark>`
+    );
+}
+
+/* ============================================
+   REUSABLE CARD BUILDERS
+   (used by multiple section analyzers)
+   ============================================ */
+
+function buildCitationIssueCard(text, incorrectCites, inappropriateParens) {
+    const excerpts = [];
+    incorrectCites.slice(0, 5).forEach(ci => {
+        // Find the sentence containing this citation
+        const excerpt = getExcerpt(text, ci.text, 130);
+        excerpts.push({
+            issue: ci.issue,
+            excerpt,
+            highlighted: excerpt ? highlightInExcerpt(excerpt, ci.text) : escapeHtml(ci.text)
+        });
+    });
+    inappropriateParens.slice(0, 3).forEach(p => {
+        const excerpt = getExcerpt(text, p, 130);
+        excerpts.push({
+            issue: 'parentheses used for explanation — rewrite as inline prose',
+            excerpt,
+            highlighted: excerpt ? highlightInExcerpt(excerpt, p) : escapeHtml(p)
+        });
+    });
+
+    return {
+        type: 'warning',
+        title: 'Citation format check',
+        pill: { type: 'warning', text: `${excerpts.length} issue${excerpts.length > 1 ? 's' : ''}` },
+        excerpts,
+        message: 'Citations should follow APA format: (Author, Year) or (Author et al., Year).'
+    };
+}
+
+function buildFormattingCard(text, formattingIssues) {
+    const excerpts = [];
+    // For each type found, try to pull an excerpt
+    if (formattingIssues.includes('**bold**')) {
+        const m = text.match(/\*\*[^*]+\*\*/);
+        if (m) {
+            const excerpt = getExcerpt(text, m[0], 130);
+            excerpts.push({
+                issue: 'bold markdown detected — remove before submission',
+                excerpt,
+                highlighted: excerpt ? highlightInExcerpt(excerpt, m[0]) : escapeHtml(m[0])
+            });
+        }
+    }
+    if (formattingIssues.includes('*italic*')) {
+        const m = text.match(/(?<!\*)\*[^*]+\*(?!\*)/);
+        if (m) {
+            const excerpt = getExcerpt(text, m[0], 130);
+            excerpts.push({
+                issue: 'italic markdown detected — remove before submission',
+                excerpt,
+                highlighted: excerpt ? highlightInExcerpt(excerpt, m[0]) : escapeHtml(m[0])
+            });
+        }
+    }
+    if (formattingIssues.includes('bullet points')) {
+        const lines = text.split('\n');
+        const bulletLine = lines.find(l => /^[\s]*[•\-\*]\s/.test(l));
+        if (bulletLine) {
+            excerpts.push({
+                issue: 'bullet point detected — PS must be written in continuous prose',
+                excerpt: bulletLine.trim(),
+                highlighted: escapeHtml(bulletLine.trim())
+            });
+        }
+    }
+    return {
+        type: 'warning',
+        title: 'Formatting markers detected',
+        pill: { type: 'warning', text: 'please clean' },
+        excerpts,
+        message: 'PS is a formal report — remove all markdown formatting before submission.'
+    };
+}
+
+function buildTableAlert(text) {
+    const m = text.match(/\btable\s+\d+/i);
+    const excerpt = m ? getExcerpt(text, m[0], 130) : null;
+    return {
+        type: 'warning',
+        title: 'Tables mentioned',
+        pill: { type: 'warning', text: 'please review' },
+        excerpts: excerpt ? [{
+            issue: 'rename to "Figure" — all illustrations in PS use this label',
+            excerpt,
+            highlighted: highlightInExcerpt(excerpt, m[0])
+        }] : [],
+        message: 'In PS, all illustrations should be labelled "Figure" — please update your references.'
+    };
+}
+
+function buildVagueLangCard(text, vagueFound) {
+    const excerpts = vagueFound.slice(0, 3).map(vw => {
+        const excerpt = getExcerpt(text, vw, 130);
+        return {
+            issue: `"${vw}" is too vague`,
+            excerpt,
+            highlighted: excerpt ? highlightInExcerpt(excerpt, vw) : escapeHtml(vw)
+        };
+    });
+    return {
+        type: 'warning',
+        title: 'Language check',
+        pill: { type: 'warning', text: 'vague terms' },
+        excerpts,
+        message: 'Consider stronger verbs: "empower", "enable", "equip", "reduce", "strengthen".'
+    };
+}
+function analyzeBibliography(text) {
+    // Split by double newlines (each entry on its own paragraph)
+    const entries = text.split(/\n\s*\n/).filter(e => e.trim().length > 20);
+    
+    // Count entries with year patterns
+    const withYear = entries.filter(e => /\(\d{4}[a-z]?(?:,\s*[A-Za-z]+\s+\d+)?\)/.test(e));
+    
+    // Count entries with URL/DOI
+    const withUrl = entries.filter(e => /https?:\/\/|doi\.org|doi:/i.test(e));
+    
+    return {
+        totalEntries: entries.length,
+        withYear: withYear.length,
+        withUrl: withUrl.length
+    };
+}
+
+/* ============================================
+   AIM-SPECIFIC CHECKS
+   ============================================ */
+function analyzeAim(text) {
+    const trimmed = text.trim();
+    const wordCount = trimmed ? trimmed.split(/\s+/).length : 0;
+    const lower = trimmed.toLowerCase();
+    
+    const startsCorrectly = /^we aim to\b/i.test(trimmed) || /^to\b/i.test(trimmed);
+    const actionVerbs = ["empower", "enable", "equip", "educate", "train", "develop", "reduce", "increase", "strengthen", "foster", "help", "encourage", "promote", "create", "build"];
+    const hasActionVerb = actionVerbs.some(v => lower.includes(v));
+    
+    const vagueWords = ["help", "better", "improve situation", "assist", "support generally"];
+    const vagueFound = vagueWords.filter(w => lower.includes(w));
+    
+    const sentences = trimmed.split(/[.!?]+/).filter(s => s.trim().length > 0);
+    const singleSentence = sentences.length <= 1;
+    
+    const andCount = (lower.match(/\band\b/g) || []).length;
+    const tooManyGoals = andCount >= 3;
+    
+    return {
+        wordCount,
+        startsCorrectly,
+        hasActionVerb,
+        vagueFound,
+        singleSentence,
+        tooManyGoals
+    };
+}
+
+/* ============================================
+   MAIN CHECK FUNCTION
+   ============================================ */
+function checkSection() {
+    const section = getSelectedSection();
+    if (!section) {
+        alert("Please select a section to check.");
+        return;
+    }
+    
+    const text = document.getElementById('userText').value.trim();
+    if (text.length < 10) {
+        alert("Please paste some text first.");
+        return;
+    }
+    
+    let results;
+    
+    switch(section) {
+        case 'problem':
+        case 'target':
+            results = analyzeAnalysisSection(text, section);
+            break;
+        case 'aim':
+            results = analyzeAimSection(text);
+            break;
+        case 'causes_measures':
+            results = analyzeFlexibleSection(text, section);
+            break;
+        case 'solutions':
+            results = analyzeSolutionsSection(text);
+            break;
+        case 'bibliography':
+            results = analyzeBibliographySection(text);
+            break;
+        case 'annexes':
+            results = analyzeAnnexesSection(text);
+            break;
+    }
+    
+    // Save check
+    if (!state.history[section]) state.history[section] = [];
+    state.history[section].push({
+        date: new Date().toISOString(),
+        wordCount: results.wordCount || 0,
+        status: results.overallStatus
+    });
+    
+    state.checks[section] = {
+        wordCount: results.wordCount || 0,
+        status: results.overallStatus,
+        checkNumber: state.history[section].length,
+        timestamp: new Date().toISOString(),
+        data: results.data || {}
+    };
+    
+    saveState();
+    renderResults(section, results);
+    renderProgressTracker();
+    updateWordBudget();
+    checkEmailButtonVisibility();
+    
+    // Scroll to results
+    setTimeout(() => {
+        document.getElementById('resultsArea').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+}
+
+/* ============================================
+   SECTION-SPECIFIC ANALYZERS
+   ============================================ */
+function analyzeAnalysisSection(text, sectionKey) {
+    const cards = [];
+    const wordCount = countWords(text);
+    const section = SECTIONS[sectionKey];
+    
+    // Word count card
+    let wcPill, wcMsg;
+    if (wordCount >= section.min && wordCount <= section.max) {
+        wcPill = { type: 'success', text: 'Within range' };
+        wcMsg = `Target is around ${section.target} words. Your count is in the ideal range.`;
+    } else if (wordCount < section.min) {
+        wcPill = { type: 'warning', text: 'Under target' };
+        wcMsg = `Target is around ${section.target} words. You could add more depth and detail.`;
+    } else {
+        wcPill = { type: 'warning', text: 'Over target' };
+        wcMsg = `Target is around ${section.target} words. Consider tightening your writing.`;
+    }
+    cards.push({
+        type: wcPill.type,
+        title: 'Word count',
+        pill: wcPill,
+        bigNumber: wordCount,
+        unit: 'words',
+        message: wcMsg
+    });
+    
+    // Citations
+    const citations = detectCitations(text);
+    const incorrectCites = detectIncorrectCitations(text);
+    const inapproprateParens = detectInappropriateParens(text);
+    
+    let citePill;
+    if (citations.length >= 3 && citations.length <= 5) {
+        citePill = { type: 'success', text: `${citations.length} detected` };
+    } else if (citations.length >= 1 && citations.length <= 2) {
+        citePill = { type: 'warning', text: `${citations.length} detected · low` };
+    } else if (citations.length >= 6) {
+        citePill = { type: 'warning', text: `${citations.length} detected · high` };
+    } else {
+        citePill = { type: 'error', text: 'none detected' };
+    }
+    
+    let citeMsg = '';
+    if (citations.length === 0) {
+        citeMsg = 'A 150-word analysis section should have 3–5 citations. Please add credible sources.';
+    } else if (citations.length < 3) {
+        citeMsg = 'Aim for 3–5 citations for this section length.';
+    } else if (citations.length > 5) {
+        citeMsg = 'Having many citations is fine, but check you\'re not over-citing.';
+    } else {
+        citeMsg = 'Good range for a 150-word section.';
+    }
+    
+    cards.push({
+        type: citePill.type,
+        title: 'Citations',
+        pill: citePill,
+        chips: citations.slice(0, 10),
+        message: citeMsg
+    });
+    
+    // Citation issues
+    if (incorrectCites.length > 0 || inapproprateParens.length > 0) {
+        cards.push(buildCitationIssueCard(text, incorrectCites, inapproprateParens));
+    }
+    
+    // Critical Thinking keywords
+    const kwResult = detectKeywords(text);
+    const categoriesFound = Object.keys(kwResult.found).length;
+    
+    let ctPill;
+    let ctMsg;
+    if (kwResult.total >= 3 && categoriesFound >= 2) {
+        ctPill = { type: 'success', text: 'CT language present' };
+        ctMsg = `${kwResult.total} critical thinking indicator${kwResult.total > 1 ? 's' : ''} detected across ${categoriesFound} categor${categoriesFound > 1 ? 'ies' : 'y'}.`;
+    } else if (kwResult.total > 0) {
+        ctPill = { type: 'warning', text: 'limited CT language' };
+        ctMsg = `Only ${kwResult.total} CT indicator${kwResult.total > 1 ? 's' : ''} detected. Consider strengthening your analysis with words that show interpretation or evaluation.`;
+    } else {
+        ctPill = { type: 'error', text: 'no CT language detected' };
+        ctMsg = 'No analysis/evaluation keywords found. Your writing may be descriptive rather than analytical.';
+    }
+    
+    const ctDetails = [];
+    Object.entries(kwResult.found).forEach(([cat, list]) => {
+        const words = list.map(l => `${l.word} (${l.count})`).join(', ');
+        ctDetails.push(`<strong>${cat}:</strong> ${words}`);
+    });
+    
+    cards.push({
+        type: ctPill.type,
+        title: 'Critical thinking indicators',
+        pill: ctPill,
+        bigNumber: kwResult.total,
+        unit: 'found',
+        message: ctMsg,
+        details: ctDetails
+    });
+    
+    // Figure handling
+    const figures = detectFigures(text);
+    if (figures.captions.length > 0 || Object.keys(figures.mentions).length > 0) {
+        const figItems = [];
+        const allNumbers = new Set([
+            ...figures.captions.map(c => c.number),
+            ...Object.keys(figures.mentions)
+        ]);
+        
+        allNumbers.forEach(num => {
+            const hasCaption = figures.captions.some(c => c.number === num);
+            const mentionCount = figures.mentions[num] || 0;
+            const label = `Figure ${num}`;
+            let status;
+            if (mentionCount > 0 && hasCaption) {
+                status = `referenced ${mentionCount} time${mentionCount > 1 ? 's' : ''} in main text`;
+            } else if (mentionCount > 0) {
+                status = `mentioned ${mentionCount} time${mentionCount > 1 ? 's' : ''} (no caption found in pasted text)`;
+            } else {
+                status = `caption present, not referenced in main text`;
+            }
+            figItems.push({ label, status });
+        });
+        
+        cards.push({
+            type: 'info',
+            title: 'Reference to Figures in main report',
+            pill: { type: 'info', text: `${figItems.length} tracked` },
+            figureItems: figItems,
+            message: 'Figure captions are excluded from your word count.'
+        });
+    }
+    
+    if (detectTableReferences(text)) {
+        cards.push(buildTableAlert(text));
+    }
+    
+    // Annex references
+    const annexRefs = detectAnnexReferences(text);
+    if (annexRefs.length > 0) {
+        cards.push({
+            type: 'info',
+            title: 'Annex references',
+            pill: { type: 'info', text: `${annexRefs.length} mentioned` },
+            message: `References to: ${[...new Set(annexRefs)].join(', ')}. Make sure your Annex entries match.`
+        });
+    }
+    
+    // Primary research detection
+    const prDetected = detectPrimaryResearch(text);
+    if (prDetected.length > 0) {
+        const prExcerpts = prDetected.slice(0, 3).map(phrase => {
+            const excerpt = getExcerpt(text, phrase, 130);
+            return { issue: `primary research phrase: "${phrase}"`, excerpt, highlighted: excerpt ? highlightInExcerpt(excerpt, phrase) : escapeHtml(phrase) };
+        });
+        cards.push({
+            type: 'info',
+            title: 'Primary research language detected',
+            pill: { type: 'info', text: 'reminder' },
+            excerpts: prExcerpts,
+            message: 'Remember to include survey/interview details as an Annex in your final draft (Draft 3).'
+        });
+    }
+    
+    // Formatting markers
+    const formattingIssues = detectFormattingMarkers(text);
+    if (formattingIssues.length > 0) {
+        cards.push(buildFormattingCard(text, formattingIssues));
+    }
+    
+    return {
+        wordCount,
+        overallStatus: 'checked',
+        cards,
+        data: { citationCount: citations.length, keywordCount: kwResult.total }
+    };
+}
+
+function analyzeAimSection(text) {
+    const cards = [];
+    const aim = analyzeAim(text);
+    
+    // Word count
+    let wcPill, wcMsg;
+    if (aim.wordCount >= 15 && aim.wordCount <= 25) {
+        wcPill = { type: 'success', text: 'Within range' };
+        wcMsg = 'Your aim is concise and focused.';
+    } else if (aim.wordCount < 15) {
+        wcPill = { type: 'warning', text: 'Very short' };
+        wcMsg = 'Aim for 15–25 words. Include target group, action, and outcome.';
+    } else {
+        wcPill = { type: 'warning', text: 'Quite long' };
+        wcMsg = 'Keep it focused — one clear sentence, ideally 15–25 words.';
+    }
+    cards.push({
+        type: wcPill.type,
+        title: 'Word count',
+        pill: wcPill,
+        bigNumber: aim.wordCount,
+        unit: 'words',
+        message: wcMsg
+    });
+    
+    // Structure check
+    const structureItems = [
+        { label: 'Starts with "We aim to..." or "To..."', yes: aim.startsCorrectly },
+        { label: 'Contains an action verb', yes: aim.hasActionVerb },
+        { label: 'Single focused sentence', yes: aim.singleSentence },
+        { label: 'Free of multiple competing goals', yes: !aim.tooManyGoals }
+    ];
+    
+    const presentCount = structureItems.filter(i => i.yes).length;
+    const structPill = presentCount === structureItems.length 
+        ? { type: 'success', text: 'all present' }
+        : { type: 'warning', text: `${presentCount}/${structureItems.length}` };
+    
+    cards.push({
+        type: presentCount === structureItems.length ? 'success' : 'warning',
+        title: 'Aim structure',
+        pill: structPill,
+        checklistItems: structureItems,
+        message: 'A clear aim names who, what (action), and the desired outcome.'
+    });
+    
+    // Vague language
+    if (aim.vagueFound.length > 0) {
+        cards.push(buildVagueLangCard(text, aim.vagueFound));
+    }
+    
+    return {
+        wordCount: aim.wordCount,
+        overallStatus: 'checked',
+        cards,
+        data: {}
+    };
+}
+
+function analyzeFlexibleSection(text, sectionKey) {
+    const cards = [];
+    const wordCount = countWords(text);
+    
+    // Word count card (200-300 target)
+    let wcPill, wcMsg;
+    if (wordCount >= 200 && wordCount <= 300) {
+        wcPill = { type: 'success', text: 'Within range' };
+        wcMsg = 'Target is 200–300 words. Your count is in the ideal range.';
+    } else if (wordCount < 200) {
+        wcPill = { type: 'warning', text: 'Under target' };
+        wcMsg = 'Target is 200–300 words. You could add more depth to the causes or current measures.';
+    } else {
+        wcPill = { type: 'warning', text: 'Over target' };
+        wcMsg = 'Target is 200–300 words. Consider tightening your writing — the extra room can go into your Solutions section.';
+    }
+    cards.push({
+        type: wcPill.type,
+        title: 'Word count',
+        pill: wcPill,
+        bigNumber: wordCount,
+        unit: 'words',
+        message: wcMsg
+    });
+    
+    // Citations
+    const citations = detectCitations(text);
+    let citePill;
+    if (citations.length >= 3 && citations.length <= 5) {
+        citePill = { type: 'success', text: `${citations.length} detected` };
+    } else if (citations.length >= 1 && citations.length <= 2) {
+        citePill = { type: 'warning', text: `${citations.length} detected · low` };
+    } else if (citations.length >= 6) {
+        citePill = { type: 'warning', text: `${citations.length} detected · high` };
+    } else {
+        citePill = { type: 'error', text: 'none detected' };
+    }
+    
+    cards.push({
+        type: citePill.type,
+        title: 'Citations',
+        pill: citePill,
+        chips: citations.slice(0, 10),
+        message: citations.length === 0 
+            ? 'Claims about causes and current measures need source support.'
+            : 'Citations help support your analysis of causes and existing measures.'
+    });
+    
+    // Citation format issues
+    const incorrectCites = detectIncorrectCitations(text);
+    const inappropriateParens = detectInappropriateParens(text);
+    if (incorrectCites.length > 0 || inappropriateParens.length > 0) {
+        cards.push(buildCitationIssueCard(text, incorrectCites, inappropriateParens));
+    }
+    
+    // CT keywords
+    const kwResult = detectKeywords(text);
+    const categoriesFound = Object.keys(kwResult.found).length;
+    let ctPill, ctMsg;
+    if (kwResult.total >= 3 && categoriesFound >= 2) {
+        ctPill = { type: 'success', text: 'CT language present' };
+        ctMsg = `${kwResult.total} critical thinking indicator${kwResult.total > 1 ? 's' : ''} detected across ${categoriesFound} categor${categoriesFound > 1 ? 'ies' : 'y'}.`;
+    } else if (kwResult.total > 0) {
+        ctPill = { type: 'warning', text: 'limited CT language' };
+        ctMsg = `Only ${kwResult.total} CT indicator${kwResult.total > 1 ? 's' : ''} detected. Consider strengthening your analysis.`;
+    } else {
+        ctPill = { type: 'error', text: 'no CT language detected' };
+        ctMsg = 'No analysis/evaluation keywords found. Your writing may be descriptive rather than analytical.';
+    }
+    cards.push({
+        type: ctPill.type,
+        title: 'Critical thinking indicators',
+        pill: ctPill,
+        bigNumber: kwResult.total,
+        unit: 'found',
+        message: ctMsg
+    });
+    
+    // Figures, formatting
+    const figures = detectFigures(text);
+    if (figures.captions.length > 0 || Object.keys(figures.mentions).length > 0) {
+        const figItems = [];
+        const allNumbers = new Set([
+            ...figures.captions.map(c => c.number),
+            ...Object.keys(figures.mentions)
+        ]);
+        allNumbers.forEach(num => {
+            const hasCaption = figures.captions.some(c => c.number === num);
+            const mentionCount = figures.mentions[num] || 0;
+            let status;
+            if (mentionCount > 0 && hasCaption) {
+                status = `referenced ${mentionCount} time${mentionCount > 1 ? 's' : ''} in main text`;
+            } else if (mentionCount > 0) {
+                status = `mentioned ${mentionCount} time${mentionCount > 1 ? 's' : ''} (no caption found in pasted text)`;
+            } else {
+                status = `caption present, not referenced in main text`;
+            }
+            figItems.push({ label: `Figure ${num}`, status });
+        });
+        cards.push({
+            type: 'info',
+            title: 'Reference to Figures in main report',
+            pill: { type: 'info', text: `${figItems.length} tracked` },
+            figureItems: figItems,
+            message: 'Figure captions are excluded from your word count.'
+        });
+    }
+    
+    if (detectTableReferences(text)) {
+        cards.push(buildTableAlert(text));
+    }
+    
+    // Annex references
+    const annexRefs = detectAnnexReferences(text);
+    if (annexRefs.length > 0) {
+        cards.push({
+            type: 'info',
+            title: 'Annex references',
+            pill: { type: 'info', text: `${annexRefs.length} mentioned` },
+            message: `References to: ${[...new Set(annexRefs)].join(', ')}. Make sure your Annex entries match.`
+        });
+    }
+    
+    // Primary research detection
+    const prDetected = detectPrimaryResearch(text);
+    if (prDetected.length > 0) {
+        const prExcerpts = prDetected.slice(0, 3).map(phrase => {
+            const excerpt = getExcerpt(text, phrase, 130);
+            return { issue: `primary research phrase: "${phrase}"`, excerpt, highlighted: excerpt ? highlightInExcerpt(excerpt, phrase) : escapeHtml(phrase) };
+        });
+        cards.push({
+            type: 'info',
+            title: 'Primary research language detected',
+            pill: { type: 'info', text: 'reminder' },
+            excerpts: prExcerpts,
+            message: 'Remember to include your primary research details as an Annex in Draft 3.'
+        });
+    }
+    
+    // Formatting markers
+    const formattingIssues = detectFormattingMarkers(text);
+    if (formattingIssues.length > 0) {
+        cards.push(buildFormattingCard(text, formattingIssues));
+    }
+    
+    return {
+        wordCount,
+        overallStatus: 'checked',
+        cards,
+        data: { citationCount: citations.length, keywordCount: kwResult.total }
+    };
+}
+
+function analyzeSolutionsSection(text) {
+    const cards = [];
+    const wordCount = countWords(text);
+    const numSolutions = parseInt(document.getElementById('numSolutions').value) || 1;
+    
+    // Word count (target 700-800)
+    let wcPill, wcMsg;
+    if (wordCount >= 700 && wordCount <= 800) {
+        wcPill = { type: 'success', text: 'within range' };
+        wcMsg = 'Target is 700–800 words. Well within range.';
+    } else if (wordCount < 700) {
+        wcPill = { type: 'warning', text: 'under target' };
+        wcMsg = 'Target is 700–800 words. You may need to develop your solutions further.';
+    } else {
+        wcPill = { type: 'warning', text: 'over target' };
+        wcMsg = 'Target is 700–800 words. Consider tightening the writing.';
+    }
+    cards.push({
+        type: wcPill.type,
+        title: 'Word count',
+        pill: wcPill,
+        bigNumber: wordCount,
+        unit: 'words',
+        message: wcMsg
+    });
+    
+    // Feature detection
+    const features = detectFeatures(text);
+    
+    // Expected feature ranges based on solutions declared
+    let expectedMin, expectedMax, expectedDesc;
+    if (numSolutions === 1) {
+        expectedMin = 5; expectedMax = 8;
+        expectedDesc = '5–8 features for one solution';
+    } else if (numSolutions === 2) {
+        expectedMin = 6; expectedMax = 10;
+        expectedDesc = '6–10 features total (3–5 per solution)';
+    } else {
+        expectedMin = 9; expectedMax = 12;
+        expectedDesc = '9–12 features total (3–4 per solution)';
+    }
+    
+    const detectedFeatureCount = features.total;
+    let featPill, featMsg;
+    if (detectedFeatureCount >= expectedMin && detectedFeatureCount <= expectedMax) {
+        featPill = { type: 'success', text: `${detectedFeatureCount} detected` };
+        featMsg = `Feature count matches expected range for ${numSolutions} solution${numSolutions > 1 ? 's' : ''}.`;
+    } else if (detectedFeatureCount < expectedMin) {
+        featPill = { type: 'warning', text: `${detectedFeatureCount} detected · below range` };
+        featMsg = `Expected ${expectedDesc}. Consider whether each solution has enough distinct features.`;
+    } else {
+        featPill = { type: 'warning', text: `${detectedFeatureCount} detected · above range` };
+        featMsg = `Expected ${expectedDesc}. Many features detected — review if some can be combined.`;
+    }
+    
+    cards.push({
+        type: featPill.type,
+        title: `Features detected (${numSolutions} solution${numSolutions > 1 ? 's' : ''})`,
+        pill: featPill,
+        bigNumber: detectedFeatureCount,
+        unit: 'features',
+        message: featMsg
+    });
+    
+    // Limitation/counter-solution detection
+    const limitCount = detectLimitations(text);
+    const counterCount = detectCounterSolutions(text);
+    
+    let limPill;
+    if (limitCount >= numSolutions && counterCount >= 1) {
+        limPill = { type: 'success', text: 'present' };
+    } else if (limitCount === 0) {
+        limPill = { type: 'error', text: 'missing' };
+    } else {
+        limPill = { type: 'warning', text: 'check coverage' };
+    }
+    
+    cards.push({
+        type: limPill.type,
+        title: 'Limitations & counter-solutions',
+        pill: limPill,
+        message: `Limitation markers detected: ${limitCount}. Counter-solution markers detected: ${counterCount}. Each solution should have a limitation paired with a counter-solution.`
+    });
+    
+    // Citations
+    const citations = detectCitations(text);
+    let citePill;
+    if (citations.length >= 5) {
+        citePill = { type: 'success', text: `${citations.length} detected` };
+    } else if (citations.length >= 2) {
+        citePill = { type: 'warning', text: `${citations.length} detected` };
+    } else {
+        citePill = { type: 'error', text: `${citations.length} detected` };
+    }
+    
+    cards.push({
+        type: citePill.type,
+        title: 'Citations',
+        pill: citePill,
+        chips: citations.slice(0, 10),
+        message: 'Solutions benefit from 5+ citations to justify design choices and evaluate effectiveness.'
+    });
+    
+    // Citation format check
+    const solIncorrectCites = detectIncorrectCitations(text);
+    const solInappropriateParens = detectInappropriateParens(text);
+    if (solIncorrectCites.length > 0 || solInappropriateParens.length > 0) {
+        cards.push(buildCitationIssueCard(text, solIncorrectCites, solInappropriateParens));
+    }
+    
+    // IT keywords + IS (citations support for solutions)
+    const itKeywords = detectITKeywords(text);
+    const hasCitations = citations.length > 0;
+    const hasITLanguage = itKeywords.length > 0;
+    
+    // Build IT keyword excerpts so student can see exactly where they appear
+    const itExcerpts = itKeywords.slice(0, 4).map(kw => {
+        const excerpt = getExcerpt(text, kw, 130);
+        return { issue: `IT keyword: "${kw}"`, excerpt, highlighted: excerpt ? highlightInExcerpt(excerpt, kw) : escapeHtml(kw) };
+    });
+    
+    // Combined assessment
+    let itisType, itisPill, itisMsg;
+    if (hasITLanguage && citations.length >= 5) {
+        itisType = 'success';
+        itisPill = { type: 'success', text: 'both present' };
+        itisMsg = `${itKeywords.length} inventive thinking indicator${itKeywords.length > 1 ? 's' : ''} detected, supported by ${citations.length} citations. Good use of both IT language and research evidence.`;
+    } else if (hasITLanguage && !hasCitations) {
+        itisType = 'warning';
+        itisPill = { type: 'warning', text: 'IT language only' };
+        itisMsg = `${itKeywords.length} inventive thinking indicator${itKeywords.length > 1 ? 's' : ''} detected, but no citations found in this section. Innovative solutions still need research to support the choice, efficacy, or feasibility of your ideas.`;
+    } else if (!hasITLanguage && hasCitations) {
+        itisType = 'warning';
+        itisPill = { type: 'warning', text: 'citations only' };
+        itisMsg = `Citations present, but no inventive thinking language detected. Consider language that shows how your solutions are tailored, customised, or innovative.`;
+    } else if (!hasITLanguage && !hasCitations) {
+        itisType = 'error';
+        itisPill = { type: 'error', text: 'both missing' };
+        itisMsg = 'No inventive thinking language and no citations detected. Your solutions section needs both: IT language (to show innovation) AND citations (to support your choice, efficacy, or feasibility of the solutions).';
+    } else {
+        itisType = 'warning';
+        itisPill = { type: 'warning', text: 'needs more support' };
+        itisMsg = `${itKeywords.length} IT indicator${itKeywords.length > 1 ? 's' : ''} detected with ${citations.length} citation${citations.length > 1 ? 's' : ''}. Solutions need research support for choice of idea, efficacy, and feasibility — aim for more citations.`;
+    }
+    
+    cards.push({
+        type: itisType,
+        title: 'Inventive thinking + research support',
+        pill: itisPill,
+        excerpts: hasITLanguage ? itExcerpts : [],
+        message: itisMsg
+    });
+    
+    // Cross-section coherence (checks if target group mentioned)
+    const tgMentioned = /\b(target group|beneficiaries|students|teens|adolescents|parents|teachers|youth|seniors|elderly|children)\b/i.test(text);
+    cards.push({
+        type: tgMentioned ? 'success' : 'warning',
+        title: 'Target group alignment',
+        pill: tgMentioned 
+            ? { type: 'success', text: 'referenced' }
+            : { type: 'warning', text: 'not clearly referenced' },
+        message: tgMentioned 
+            ? 'Your solutions appear to reference your target group.'
+            : 'Your solutions should explicitly address the target group identified in Section 3.'
+    });
+    
+    // Figures
+    const figures = detectFigures(text);
+    if (figures.captions.length > 0) {
+        const figItems = [];
+        figures.captions.forEach(c => {
+            const count = figures.mentions[c.number] || 0;
+            figItems.push({
+                label: `Figure ${c.number}`,
+                status: count > 0 ? `referenced ${count} time${count > 1 ? 's' : ''}` : 'not referenced in main text'
+            });
+        });
+        cards.push({
+            type: 'info',
+            title: 'Reference to Figures in main report',
+            pill: { type: 'info', text: `${figItems.length} tracked` },
+            figureItems: figItems
+        });
+    }
+    
+    if (detectTableReferences(text)) {
+        cards.push(buildTableAlert(text));
+    }
+    
+    // Primary research
+    const prDetected = detectPrimaryResearch(text);
+    if (prDetected.length > 0) {
+        const prExcerpts = prDetected.slice(0, 3).map(phrase => {
+            const excerpt = getExcerpt(text, phrase, 130);
+            return { issue: `primary research phrase: "${phrase}"`, excerpt, highlighted: excerpt ? highlightInExcerpt(excerpt, phrase) : escapeHtml(phrase) };
+        });
+        cards.push({
+            type: 'info',
+            title: 'Primary research language detected',
+            pill: { type: 'info', text: 'reminder' },
+            excerpts: prExcerpts,
+            message: 'Remember to include your primary research details as an Annex in Draft 3.'
+        });
+    }
+    
+    return {
+        wordCount,
+        overallStatus: 'checked',
+        cards,
+        data: { 
+            citationCount: citations.length, 
+            featureCount: detectedFeatureCount,
+            limitationCount: limitCount,
+            solutionCount: numSolutions
+        }
+    };
+}
+
+function analyzeBibliographySection(text) {
+    const cards = [];
+    const bib = analyzeBibliography(text);
+    
+    // Draft-aware thresholds
+    // Draft 1: 6-8 is acceptable (slightly fewer citations ok)
+    // Draft 2+: should be above 8
+    const draft = state.currentDraft;
+    const isDraft1 = (draft === "1");
+    
+    let ePill, eMsg;
+    if (isDraft1) {
+        if (bib.totalEntries >= 6) {
+            ePill = { type: 'success', text: `${bib.totalEntries} entries` };
+            eMsg = 'Good range for Draft 1 (6–8 sources acceptable at this stage).';
+        } else if (bib.totalEntries >= 3) {
+            ePill = { type: 'warning', text: `${bib.totalEntries} entries` };
+            eMsg = 'For Draft 1, aim for 6–8 sources. You can add more as you develop later drafts.';
+        } else {
+            ePill = { type: 'error', text: `${bib.totalEntries} entries` };
+            eMsg = 'Very few sources detected. Draft 1 should have at least 6 credible sources.';
+        }
+    } else {
+        // Draft 2 and beyond
+        if (bib.totalEntries > 8) {
+            ePill = { type: 'success', text: `${bib.totalEntries} entries` };
+            eMsg = 'Good source depth for this stage of your PS.';
+        } else if (bib.totalEntries >= 6) {
+            ePill = { type: 'warning', text: `${bib.totalEntries} entries` };
+            eMsg = 'From Draft 2 onwards, aim for more than 8 sources. Add a few more as you develop solutions.';
+        } else {
+            ePill = { type: 'error', text: `${bib.totalEntries} entries` };
+            eMsg = 'Fewer than 6 sources detected. Your PS needs more than 8 credible sources from Draft 2 onwards.';
+        }
+    }
+    
+    cards.push({
+        type: ePill.type,
+        title: 'Entry count',
+        pill: ePill,
+        bigNumber: bib.totalEntries,
+        unit: 'entries',
+        message: eMsg
+    });
+    
+    // Year patterns
+    const yearPct = bib.totalEntries > 0 ? Math.round((bib.withYear / bib.totalEntries) * 100) : 0;
+    cards.push({
+        type: yearPct >= 80 ? 'success' : 'warning',
+        title: 'Year format (APA)',
+        pill: yearPct >= 80 
+            ? { type: 'success', text: 'format consistent' }
+            : { type: 'warning', text: 'format check' },
+        message: `${bib.withYear} of ${bib.totalEntries} entries have clear year patterns. APA 7 format: (Year) or (Year, Month Day).`
+    });
+    
+    // URL/DOI presence
+    cards.push({
+        type: 'info',
+        title: 'URL/DOI presence',
+        pill: { type: 'info', text: `${bib.withUrl} entries` },
+        message: `${bib.withUrl} of ${bib.totalEntries} entries include URL or DOI. Online sources should include these.`
+    });
+    
+    return {
+        wordCount: 0,
+        overallStatus: 'checked',
+        cards,
+        data: { entryCount: bib.totalEntries }
+    };
+}
+
+function analyzeAnnexesSection(text) {
+    const cards = [];
+    const prAnswer = document.querySelector('input[name="primary_research"]:checked');
+    
+    if (!prAnswer) {
+        cards.push({
+            type: 'warning',
+            title: 'Please answer the primary research question',
+            pill: { type: 'warning', text: 'incomplete' },
+            message: 'Scroll up and indicate whether your group used primary research before checking annexes.'
+        });
+        return { wordCount: 0, overallStatus: 'checked', cards, data: {} };
+    }
+    
+    const usedPrimary = prAnswer.value === 'yes';
+    
+    if (!usedPrimary) {
+        cards.push({
+            type: 'success',
+            title: 'No annexes required',
+            pill: { type: 'success', text: 'not applicable' },
+            message: 'Your group indicated no primary research was used. Annexes are only required for primary research materials.'
+        });
+        return { wordCount: 0, overallStatus: 'checked', cards, data: { annexRequired: false } };
+    }
+    
+    // Count annex titles
+    const annexMatches = text.match(/^[\s]*annex\s+[A-Z0-9]+/gim) || [];
+    const annexCount = annexMatches.length;
+    
+    cards.push({
+        type: annexCount > 0 ? 'success' : 'warning',
+        title: 'Annexes listed',
+        pill: annexCount > 0 
+            ? { type: 'success', text: `${annexCount} found` }
+            : { type: 'warning', text: 'none found' },
+        bigNumber: annexCount,
+        unit: 'annexes',
+        message: annexCount > 0 
+            ? 'Make sure each annex is referenced in your main text (e.g., "(Annex A)").'
+            : 'No annex titles detected. Please list each annex by title.'
+    });
+    
+    // Common annex checklist for primary research
+    const checklistItems = [
+        { label: 'Survey/questionnaire questions included', yes: /survey|questionnaire/i.test(text) },
+        { label: 'Interview questions or transcripts', yes: /interview/i.test(text) },
+        { label: 'Raw or summarised data', yes: /data|results|responses/i.test(text) },
+        { label: 'Consent or methodology notes', yes: /consent|methodology|method/i.test(text) }
+    ];
+    
+    cards.push({
+        type: 'info',
+        title: 'Annex content checklist',
+        pill: { type: 'info', text: 'for reference' },
+        checklistItems,
+        message: 'These are typical items for primary research annexes. Not all are required — include what applies to your group.'
+    });
+    
+    return {
+        wordCount: 0,
+        overallStatus: 'checked',
+        cards,
+        data: { annexCount, annexRequired: true }
+    };
+}
+
+/* ============================================
+   RENDER RESULTS
+   ============================================ */
+function renderResults(sectionKey, results) {
+    const section = SECTIONS[sectionKey];
+    const history = state.history[sectionKey] || [];
+    const checkNum = history.length;
+    
+    let subtitle = `Check #${checkNum}`;
+    if (checkNum > 1) {
+        const prev = history[history.length - 2];
+        const curr = history[history.length - 1];
+        if (curr.wordCount > prev.wordCount) {
+            subtitle += ' · you\'ve added content since last check';
+        } else if (curr.wordCount < prev.wordCount) {
+            subtitle += ' · word count is lower than last check';
+        } else {
+            subtitle += ' · same length as last check';
+        }
+    }
+    
+    let html = `
+        <div class="results-header">
+            <div class="status-pill">
+                <span class="circle"></span>
+                Section checked
+            </div>
+            <div class="results-title">${section.name}</div>
+            <div class="results-subtitle">${subtitle}</div>
+        </div>
+    `;
+    
+    results.cards.forEach(card => {
+        html += renderCard(card);
+    });
+    
+    document.getElementById('resultsArea').innerHTML = html;
+}
+
+function renderCard(card) {
+    let html = `<div class="result-card ${card.type}">`;
+    html += `<div class="result-card-header">`;
+    html += `<h3>${card.title}</h3>`;
+    if (card.pill) {
+        html += `<span class="result-pill ${card.pill.type}">${card.pill.text}</span>`;
+    }
+    html += `</div>`;
+    
+    if (card.bigNumber !== undefined) {
+        html += `<div class="big-number">${card.bigNumber}<span class="unit">${card.unit || ''}</span></div>`;
+    }
+    
+    if (card.chips && card.chips.length > 0) {
+        html += `<div style="margin-top: 10px;">`;
+        card.chips.forEach(c => {
+            html += `<span class="citation-chip">${escapeHtml(c)}</span>`;
+        });
+        html += `</div>`;
+    }
+    
+    if (card.message) {
+        html += `<p style="margin-top: 14px;">${card.message}</p>`;
+    }
+    
+    if (card.details && card.details.length > 0) {
+        html += `<div style="margin-top: 12px; padding: 12px 14px; background: var(--bg-primary); border-radius: 8px; font-size: 13px;">`;
+        html += card.details.join('<br>');
+        html += `</div>`;
+    }
+    
+    // excerpts: [{issue, excerpt, highlighted}]
+    // Each shown as an issue label + blockquote with the problem highlighted
+    if (card.excerpts && card.excerpts.length > 0) {
+        html += `<div style="margin-top: 12px; display: flex; flex-direction: column; gap: 10px;">`;
+        card.excerpts.forEach(ex => {
+            html += `<div style="background: var(--bg-primary); border-radius: 8px; padding: 10px 14px; border-left: 3px solid var(--warning);">`;
+            html += `<div style="font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px;">${escapeHtml(ex.issue)}</div>`;
+            html += `<div style="font-family: var(--mono); font-size: 12px; color: var(--text-body); line-height: 1.6; font-style: italic;">"${ex.highlighted}"</div>`;
+            html += `</div>`;
+        });
+        html += `</div>`;
+    }
+    
+    if (card.listItems) {
+        html += `<ul>`;
+        card.listItems.forEach(item => {
+            // listItems may contain pre-built HTML (e.g. highlighted excerpts)
+            if (item && typeof item === 'object' && item.html) {
+                html += `<li>${item.html}</li>`;
+            } else {
+                html += `<li>${escapeHtml(item)}</li>`;
+            }
+        });
+        html += `</ul>`;
+    }
+    
+    if (card.checklistItems) {
+        html += `<ul class="checklist">`;
+        card.checklistItems.forEach(item => {
+            const icon = item.yes ? '✓' : '○';
+            const cls = item.yes ? 'yes' : 'no';
+            html += `<li class="${cls}"><span>${icon}</span><span>${item.label}</span></li>`;
+        });
+        html += `</ul>`;
+    }
+    
+    if (card.figureItems) {
+        html += `<ul>`;
+        card.figureItems.forEach(item => {
+            html += `<li><span><strong>${item.label}</strong></span><span style="color: var(--text-muted); font-size: 13px;">${item.status}</span></li>`;
+        });
+        html += `</ul>`;
+    }
+    
+    html += `</div>`;
+    return html;
+}
+
+function escapeHtml(str) {
+    if (typeof str !== 'string') return str;
+    return str.replace(/[&<>"']/g, c => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    })[c]);
+}
+
+/* ============================================
+   PROGRESS TRACKER
+   ============================================ */
+function renderProgressTracker() {
+    const grid = document.getElementById('progressGrid');
+    const active = getActiveSections();
+    
+    const labels = {
+        problem: 'Problem Identification',
+        aim: 'Project Aim',
+        target: 'Target Group & Rationale',
+        causes_measures: 'Causes & Current Measures',
+        solutions: 'Solutions & Evaluation',
+        bibliography: 'Bibliography',
+        annexes: 'Annexes'
+    };
+    
+    let html = '';
+    active.forEach(key => {
+        const check = state.checks[key];
+        const completed = !!check;
+        const label = labels[key];
+        
+        let statusText = 'Not yet checked';
+        let wordBadge = '';
+        
+        if (completed) {
+            const data = check.data || {};
+            const extras = [];
+            if (data.citationCount !== undefined) extras.push(`${data.citationCount} citation${data.citationCount !== 1 ? 's' : ''}`);
+            if (data.entryCount !== undefined) extras.push(`${data.entryCount} entries`);
+            if (data.featureCount !== undefined) extras.push(`${data.featureCount} features`);
+            statusText = `Checked · ${extras.join(', ') || 'recorded'}`;
+            if (check.wordCount > 0) {
+                wordBadge = `<div class="word-badge">${check.wordCount} word${check.wordCount !== 1 ? 's' : ''}</div>`;
+            }
+        }
+        
+        html += `
+            <div class="progress-item ${completed ? 'completed' : ''}">
+                <div class="progress-left">
+                    <div class="status-circle ${completed ? 'done' : 'pending'}">${completed ? '✓' : '○'}</div>
+                    <div>
+                        <div class="section-name">${label}</div>
+                        <div class="section-status">${statusText}</div>
+                    </div>
+                </div>
+                ${wordBadge}
+            </div>
+        `;
+    });
+    
+    grid.innerHTML = html;
+}
+
+/* ============================================
+   WORD BUDGET (total)
+   ============================================ */
+function updateWordBudget() {
+    // Count only main text sections (not bibliography/annexes)
+    const mainSections = ["problem", "aim", "target", "causes_measures", "solutions"];
+    let total = 0;
+    
+    mainSections.forEach(key => {
+        if (state.checks[key] && state.checks[key].wordCount) {
+            total += state.checks[key].wordCount;
+        }
+    });
+    
+    document.getElementById('budgetCurrent').textContent = total;
+    const pct = Math.min(100, (total / 1320) * 100);
+    document.getElementById('budgetFill').style.width = pct + '%';
+    
+    let statusText;
+    if (total === 0) {
+        statusText = 'Getting started';
+    } else if (total < 1100) {
+        statusText = '⚠ Well under target';
+    } else if (total < 1200) {
+        statusText = '⚠ Slightly under target';
+    } else if (total <= 1320) {
+        statusText = '✓ Within target range';
+    } else {
+        statusText = '⚠ Over maximum';
+    }
+    
+    document.getElementById('budgetStatusText').textContent = statusText;
+}
+
+/* ============================================
+   EMAIL LOGIC
+   ============================================ */
+function checkEmailButtonVisibility() {
+    const active = getActiveSections();
+    const optional = OPTIONAL_SECTIONS_BY_DRAFT[state.currentDraft] || [];
+    const required = active.filter(s => !optional.includes(s));
+    const allRequiredChecked = required.every(key => !!state.checks[key]);
+    
+    if (allRequiredChecked) {
+        document.getElementById('emailSection').classList.remove('hidden');
+    } else {
+        document.getElementById('emailSection').classList.add('hidden');
+    }
+}
+
+function addMember() {
+    const container = document.getElementById('membersContainer');
+    const count = container.children.length + 1;
+    const row = document.createElement('div');
+    row.className = 'member-row';
+    row.innerHTML = `
+        <input type="text" placeholder="Member ${count} full name" class="member-input">
+        <button class="remove-btn" onclick="removeMember(this)">×</button>
+    `;
+    container.appendChild(row);
+}
+
+function removeMember(btn) {
+    const container = document.getElementById('membersContainer');
+    if (container.children.length > 1) {
+        btn.parentElement.remove();
+    }
+}
+
+function sendEmail() {
+    const className = document.getElementById('className').value.trim();
+    const groupNum = document.getElementById('groupNumber').value.trim();
+    const memberInputs = document.querySelectorAll('.member-input');
+    const members = Array.from(memberInputs).map(i => i.value.trim()).filter(v => v);
+    
+    if (!className) {
+        alert("Please enter your class.");
+        return;
+    }
+    if (!groupNum) {
+        alert("Please enter your group number.");
+        return;
+    }
+    if (members.length === 0) {
+        alert("Please enter at least one group member's name.");
+        return;
+    }
+    
+    const draftLabel = getDraftLabel();
+    const subject = `PS ${draftLabel} - ${className} Group ${groupNum}`;
+    
+    let body = `${CONFIG.teacherSalutation},\n\n`;
+    body += `Group ${groupNum} from ${className} has completed the PS Submission Checker for ${draftLabel}.\n\n`;
+    body += `CLASS: ${className}\n`;
+    body += `GROUP: ${groupNum}\n`;
+    body += `GROUP MEMBERS:\n`;
+    members.forEach((m, i) => {
+        body += `${i + 1}. ${m}\n`;
+    });
+    body += `\n`;
+    body += `SECTION SUMMARY:\n`;
+    body += `${'='.repeat(40)}\n\n`;
+    
+    const sectionLabels = {
+        problem: 'Problem Identification',
+        aim: 'Project Aim',
+        target: 'Target Group & Rationale',
+        causes_measures: 'Causes & Current Measures',
+        solutions: 'Solutions & Evaluation',
+        bibliography: 'Bibliography',
+        annexes: 'Annexes'
+    };
+    
+    let totalWords = 0;
+    const active = getActiveSections();
+    active.forEach(key => {
+        const check = state.checks[key];
+        if (!check) return;
+        body += `${sectionLabels[key]}\n`;
+        if (check.wordCount > 0) {
+            body += `  Word count: ${check.wordCount}\n`;
+            if (['problem', 'aim', 'target', 'causes_measures', 'solutions'].includes(key)) {
+                totalWords += check.wordCount;
+            }
+        }
+        const data = check.data || {};
+        if (data.citationCount !== undefined) body += `  Citations: ${data.citationCount}\n`;
+        if (data.entryCount !== undefined) body += `  Bibliography entries: ${data.entryCount}\n`;
+        if (data.featureCount !== undefined) body += `  Features: ${data.featureCount}\n`;
+        if (data.limitationCount !== undefined) body += `  Limitation markers: ${data.limitationCount}\n`;
+        if (data.annexRequired === false) body += `  No annexes required (no primary research)\n`;
+        if (data.annexCount !== undefined) body += `  Annexes: ${data.annexCount}\n`;
+        const checks = (state.history[key] || []).length;
+        body += `  Times checked: ${checks}\n`;
+        body += `\n`;
+    });
+    
+    body += `${'='.repeat(40)}\n`;
+    body += `TOTAL MAIN-TEXT WORDS: ${totalWords}\n`;
+    let budgetStatus = '';
+    if (totalWords >= 1200 && totalWords <= 1320) budgetStatus = '✓ Within target range (1200–1320)';
+    else if (totalWords < 1200) budgetStatus = '⚠ Under target range';
+    else budgetStatus = '⚠ Over maximum (1320)';
+    body += `Status: ${budgetStatus}\n\n`;
+    body += `The group will submit the actual PS document through Google Drive.\n\n`;
+    body += `---\n`;
+    body += `Sent via PS Submission Checker v${CONFIG.version}\n`;
+    body += `${new Date().toLocaleString()}\n`;
+    
+    const mailtoUrl = `mailto:${CONFIG.teacherEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = mailtoUrl;
+}
+
+/* ============================================
+   CLEAR DATA
+   ============================================ */
+function clearAllData() {
+    if (!confirm("This will clear all your saved progress. Continue?")) return;
+    localStorage.removeItem('psCheckerState');
+    state = {
+        currentDraft: "1",
+        customDraftNum: 4,
+        checks: {},
+        history: {},
+        welcomeShown: true
+    };
+    document.getElementById('draftSelect').value = "1";
+    document.getElementById('userText').value = '';
+    document.getElementById('resultsArea').innerHTML = '';
+    document.getElementById('emailSection').classList.add('hidden');
+    document.getElementById('customDraftInput').classList.add('hidden');
+    renderSectionRadios();
+    renderProgressTracker();
+    updateWordBudget();
+    updateHeaderBadge();
+    updateLiveWordCount();
+    alert("Data cleared.");
+}
+
+// Track custom draft number changes
+document.addEventListener('change', function(e) {
+    if (e.target.id === 'customDraftNumber') {
+        state.customDraftNum = parseInt(e.target.value) || 4;
+        saveState();
+        updateHeaderBadge();
+    }
+});
+
+</script>
+
+</body>
+</html>
